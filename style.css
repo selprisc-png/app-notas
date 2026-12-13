@@ -1,0 +1,141 @@
+/* Variables de Diseño y Temas Personalizados */
+:root {
+    --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    --custom-editor-bg: null;
+}
+
+body.theme-violet {
+    --bg-main: #120621; --bg-column: #1d0c33; --bg-editor: #f6f3fa;
+    --text-color: #ffffff; --editor-text: #2c1a4d; --accent: #a146ff;
+    --hover-bg: #2d164d; --active-bg: #441f73; --border-color: rgba(255,255,255,0.08);
+}
+body.theme-dark {
+    --bg-main: #0f0f0f; --bg-column: #1a1a1a; --bg-editor: #262626;
+    --text-color: #f5f5f5; --editor-text: #e0e0e0; --accent: #bb86fc;
+    --hover-bg: #2b2b2b; --active-bg: #383838; --border-color: rgba(255,255,255,0.05);
+}
+body.theme-light {
+    --bg-main: #eef1f5; --bg-column: #ffffff; --bg-editor: #ffffff;
+    --text-color: #333333; --editor-text: #222222; --accent: #0078d7;
+    --hover-bg: #f3f4f6; --active-bg: #e2e8f0; --border-color: rgba(0,0,0,0.08);
+}
+body.theme-sepia {
+    --bg-main: #f2e6cf; --bg-column: #e6d7bc; --bg-editor: #faf4e8;
+    --text-color: #5c432d; --editor-text: #423020; --accent: #b85c00;
+    --hover-bg: #dbcaa8; --active-bg: #cdba94; --border-color: rgba(0,0,0,0.06);
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--bg-main); }
+::-webkit-scrollbar-thumb { background: var(--active-bg); border-radius: 10px; }
+::-webkit-scrollbar-thumb:hover { background: var(--accent); }
+
+* { box-sizing: border-box; }
+body { margin: 0; padding: 0; font-family: var(--font-family); background-color: var(--bg-main); color: var(--text-color); display: flex; flex-direction: column; height: 100vh; overflow: hidden; }
+
+.top-toolbar { display: flex; justify-content: space-between; align-items: center; padding: 10px 20px; background-color: var(--bg-main); border-bottom: 1px solid var(--border-color); height: 55px; }
+.nav-actions, .theme-selector { display: flex; align-items: center; gap: 5px;}
+.top-toolbar button { background: transparent; border: none; color: var(--text-color); font-size: 1.1rem; cursor: pointer; padding: 6px 8px; border-radius: 4px; transition: 0.2s; }
+.top-toolbar button:hover { background-color: var(--hover-bg); color: var(--accent); }
+#btn-trash:hover { color: #ff5252; }
+
+#save-indicator { font-size: 0.85rem; color: var(--text-color); opacity: 0.5; margin-left: 10px; display: flex; align-items: center; gap: 5px; transition: all 0.3s ease; padding: 4px 8px; border-radius: 12px; }
+#save-indicator.saving { opacity: 1; color: var(--accent); background: rgba(0,0,0,0.2); }
+body.theme-light #save-indicator.saving { background: rgba(0,0,0,0.05); }
+
+#custom-bg-picker { width: 30px; height: 30px; padding: 0; border: none; cursor: pointer; background: transparent; border-radius: 5px; overflow: hidden; }
+.divider { width: 1px; height: 20px; background: var(--border-color); margin: 0 5px; }
+.search-bar { display: flex; align-items: center; background: rgba(255,255,255,0.06); padding: 6px 15px; border-radius: 20px; width: 280px; border: 1px solid var(--border-color); }
+body.theme-light .search-bar { background: rgba(0,0,0,0.04); }
+.search-bar input { background: transparent; border: none; color: var(--text-color); outline: none; margin-left: 10px; width: 100%; font-size: 0.9rem; }
+
+.app-container { display: flex; flex: 1; height: calc(100vh - 55px); }
+
+/* COLUMNAS ESTRECHAS (180px) */
+.column { background-color: var(--bg-column); width: 180px; border-right: 1px solid var(--border-color); display: flex; flex-direction: column; transition: all 0.3s ease; }
+.col-header { display: flex; justify-content: space-between; align-items: center; padding: 10px 12px; border-bottom: 1px solid var(--border-color); }
+.col-header h3 { margin: 0; font-size: 0.85rem; font-weight: 600; letter-spacing: 0.5px; }
+.col-header button { background: transparent; border: none; color: var(--text-color); font-size: 1.1rem; cursor: pointer; border-radius: 4px; width: 26px; height: 26px; }
+.col-header button:hover { background-color: var(--hover-bg); color: var(--accent); }
+
+.col-actions { display: flex; justify-content: space-between; align-items: center; padding: 6px 3px; background: rgba(0,0,0,0.15); border-bottom: 1px solid var(--border-color); }
+body.theme-light .col-actions { background: rgba(0,0,0,0.03); }
+.col-actions button { background: transparent; border: none; color: var(--text-color); opacity: 0.7; cursor: pointer; padding: 3px; font-size: 0.75rem; border-radius: 4px; transition: 0.2s; }
+.col-actions button:hover { opacity: 1; background-color: var(--accent); color: white; }
+.col-actions button.danger:hover { background-color: #e53935; }
+
+.draggable-list { list-style: none; padding: 0; margin: 0; overflow-y: auto; flex: 1; }
+.item { padding: 8px 10px; cursor: pointer; display: flex; align-items: center; border-bottom: 1px solid var(--border-color); border-left: 3px solid transparent; transition: transform 0.2s ease, background 0.15s; position: relative; }
+.item:hover { background-color: var(--hover-bg); transform: translateX(4px); border-left: 3px solid var(--accent); }
+.item.active { background-color: var(--active-bg); border-left: 3px solid var(--accent); }
+.item i.icon-type { margin-right: 8px; font-size: 1rem; width: 18px; text-align: center; }
+.item-title { flex: 1; outline: none; font-size: 0.85rem; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; padding-right: 3px; }
+.sortable-ghost { opacity: 0.3; background-color: var(--accent) !important; }
+
+/* Editor */
+.editor-area { flex: 1; background-color: var(--custom-editor-bg, var(--bg-editor)); display: flex; flex-direction: column; transition: background-color 0.3s; }
+#editor-container { height: calc(100% - 42px); font-size: 16px; }
+.ql-toolbar.ql-snow { background-color: var(--bg-column); border: none !important; border-bottom: 1px solid var(--border-color) !important; padding: 8px 15px !important; }
+.ql-container.ql-snow { border: none !important; }
+.ql-editor { color: var(--editor-text); padding: 3rem !important; line-height: 1.6; }
+.ql-editor.ql-blank::before { color: var(--editor-text); opacity: 0.5; }
+.ql-snow .ql-stroke { stroke: var(--text-color); }
+.ql-snow .ql-fill { fill: var(--text-color); }
+.ql-snow .ql-picker-label { color: var(--text-color) !important; }
+.ql-picker-options { background-color: var(--bg-column) !important; border: 1px solid var(--border-color) !important; z-index: 100 !important; }
+.ql-editor img { max-width: 100%; border-radius: 8px; box-shadow: 0 4px 15px rgba(0,0,0,0.1); margin: 10px 0; }
+
+#emoji-picker-container { position: absolute; top: 55px; left: 60px; z-index: 2000; box-shadow: 0 5px 15px rgba(0,0,0,0.3); border-radius: 8px; overflow: hidden; }
+#emoji-picker-container.hidden { display: none; }
+emoji-picker { --background: var(--bg-column); --border-color: var(--border-color); --text-color: var(--text-color); --category-font-color: var(--accent); }
+
+.modal-overlay { position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.6); display: flex; justify-content: center; align-items: center; z-index: 1000; opacity: 0; pointer-events: none; transition: opacity 0.2s ease; }
+.modal-overlay.open { opacity: 1; pointer-events: auto; }
+.modal-content { background: var(--bg-column); border: 1px solid var(--border-color); border-radius: 8px; padding: 20px; box-shadow: 0 10px 25px rgba(0,0,0,0.4); color: var(--text-color); width: 350px;}
+.form-group { margin-bottom: 20px; display: flex; flex-direction: column; gap: 8px; }
+.form-group select { background: var(--bg-main); border: 1px solid var(--border-color); color: var(--text-color); padding: 8px; border-radius: 4px; outline: none; }
+.modal-buttons { display: flex; justify-content: flex-end; gap: 10px; }
+.modal-buttons button { border: none; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 500; }
+.btn-primary { background-color: var(--accent); color: white; }
+.btn-secondary { background: rgba(255,255,255,0.1); color: var(--text-color); }
+button.danger { background-color: transparent; border: 1px solid #e53935; color: #e53935; padding: 8px 16px; border-radius: 4px; cursor: pointer; font-weight: 500; }
+button.danger:hover { background-color: #e53935; color: white; }
+
+/* Estilos de la Papelera */
+.trash-item { display: flex; justify-content: space-between; align-items: center; padding: 10px; border-bottom: 1px solid var(--border-color); }
+.trash-item:last-child { border-bottom: none; }
+.trash-info { display: flex; flex-direction: column; }
+.trash-type { font-size: 0.75rem; color: var(--accent); text-transform: uppercase; font-weight: bold; margin-bottom: 3px; }
+.trash-title { font-size: 0.95rem; }
+.trash-actions button { background: rgba(255,255,255,0.1); border: none; color: var(--text-color); padding: 5px 8px; margin-left: 5px; border-radius: 4px; cursor: pointer; font-size: 0.85rem;}
+.trash-actions button:hover { background: var(--accent); color: white; }
+.trash-actions button.btn-perma-delete:hover { background: #e53935; }
+
+/* --- MODO CONCENTRACIÓN (EXPANDIR EDITOR) --- */
+body.zen-mode .column { display: none !important; }
+body.zen-mode .editor-area { width: 100%; }
+
+/* --- MODO LECTURA CÁTEDRA (PAGINACIÓN AUTOMÁTICA) --- */
+#modo-catedra-overlay {
+    position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+    background-color: #121212; z-index: 9999; display: flex; flex-direction: column;
+    align-items: center; justify-content: center; transition: opacity 0.3s ease;
+}
+#modo-catedra-overlay.hidden { opacity: 0; pointer-events: none; }
+.catedra-header { width: 90%; max-width: 900px; display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; color: white; }
+#btn-cerrar-catedra { background: #4b0082; color: white; border: none; padding: 10px 20px; border-radius: 8px; cursor: pointer; font-weight: bold; box-shadow: 0 4px 10px rgba(0,0,0,0.3); }
+#btn-cerrar-catedra:hover { background: #8a2be2; }
+
+.catedra-book {
+    position: relative; width: 90%; max-width: 900px; height: 75vh;
+    background: #fcfcfc; border-radius: 4px 12px 12px 4px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.8); display: flex; overflow: hidden;
+}
+.catedra-spine { width: 50px; background: linear-gradient(to right, #2a004d, #4b0082, #2a004d); box-shadow: inset -5px 0 15px rgba(0,0,0,0.5); z-index: 10; border-right: 1px solid rgba(0,0,0,0.2); }
+.catedra-pages {
+    flex: 1; padding: 40px 60px; overflow-x: auto; overflow-y: hidden;
+    column-width: calc(100vw - 120px); column-gap: 120px; height: calc(100% - 80px); 
+    scroll-snap-type: x mandatory; scroll-behavior: smooth; color: #222; font-size: 1.1rem; line-height: 1.8;
+}
+.catedra-pages > * { max-width: 100%; }
+.catedra-pages img { break-inside: avoid; margin-bottom: 20px; border-radius: 8px; }
