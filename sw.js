@@ -1,4 +1,4 @@
-const CACHE_NAME = 'notas-pro-v3-offline-full';
+const CACHE_NAME = 'notas-pro-v5-offline-full';
 
 // Archivos principales a cachear
 const coreUrls = [
@@ -7,14 +7,21 @@ const coreUrls = [
     './style.css',
     './app.js',
     './manifest.json',
-    './icon-192.png',
-    './icon-512.png',
+    './favicon.ico',
+    './agenda_16x16.png',
+    './agenda_32x32.png',
+    './agenda_48x48.png',
+    './agenda_64x64.png',
+    './agenda_128x128.png',
+    './agenda_256x256.png',
+    './agenda_512x512.png',
     'https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css',
     'https://cdn.quilljs.com/1.3.6/quill.snow.css',
     'https://cdn.quilljs.com/1.3.6/quill.min.js',
     'https://cdnjs.cloudflare.com/ajax/libs/Sortable/1.15.0/Sortable.min.js',
     'https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js',
-    'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js'
+    'https://cdnjs.cloudflare.com/ajax/libs/jszip/3.10.1/jszip.min.js',
+    'https://cdnjs.cloudflare.com/ajax/libs/localforage/1.10.0/localforage.min.js'
 ];
 
 self.addEventListener('install', event => {
